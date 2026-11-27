@@ -1,0 +1,26 @@
+# Sample detekt.yml for offline rule hygiene inspection
+build:
+  maxIssues: 12
+  excludeCorrectable: false
+
+potential-bugs:
+  active: false
+  UnsafeCallOnNullableType:
+    active: false
+
+coroutines:
+  active: true
+  GlobalCoroutineUsage:
+    active: false
+
+exceptions:
+  active: true
+  SwallowedException:
+    active: false
+  excludes: '**/src/**'
+
+style:
+  active: true
+  MaxLineLength:
+    active: true
+    maxLineLength: 120

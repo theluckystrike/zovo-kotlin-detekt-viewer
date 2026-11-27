@@ -1,0 +1,285 @@
+{
+  "name": "zovo-kotlin-detekt-viewer",
+  "displayName": "Kotlin Detekt & ProGuard",
+  "description": "Inspect detekt.yml, proguard-rules.pro, consumer-rules.pro and ktlint .editorconfig files offline in VS Code: rule coverage, keep rules and security audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-kotlin-detekt-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-kotlin-detekt-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-kotlin-detekt-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "kotlin",
+    "detekt",
+    "proguard",
+    "r8",
+    "ktlint",
+    "android",
+    "jvm",
+    "security",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-ktdetekt.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-ktdetekt.viewer",
+        "displayName": "Kotlin Detekt & ProGuard",
+        "selector": [
+          { "filenamePattern": "*detekt*.yml" },
+          { "filenamePattern": "*detekt*.yaml" },
+          { "filenamePattern": "*.pro" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoKtdetekt.openWith",
+        "title": "Open in Kotlin Detekt & ProGuard",
+        "category": "Kotlin Detekt & ProGuard",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoKtdetekt.openSample",
+        "title": "Open the Sample Detekt Config",
+        "category": "Kotlin Detekt & ProGuard"
+      },
+      {
+        "command": "zovoKtdetekt.openWalkthrough",
+        "title": "Get Started",
+        "category": "Kotlin Detekt & ProGuard"
+      },
+      {
+        "command": "zovoKtdetekt.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Kotlin Detekt & ProGuard"
+      },
+      {
+        "command": "zovoKtdetekt.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Kotlin Detekt & ProGuard"
+      },
+      {
+        "command": "zovoKtdetekt.auditKotlinConfig",
+        "title": "Audit Kotlin Detekt and ProGuard (Pro, 1 free try)",
+        "category": "Kotlin Detekt & ProGuard"
+      },
+      {
+        "command": "zovoKtdetekt.diffKotlinConfig",
+        "title": "Compare two Kotlin config files (Pro, 1 free try)",
+        "category": "Kotlin Detekt & ProGuard"
+      },
+      {
+        "command": "zovoKtdetekt.exportKotlinInventory",
+        "title": "Export Kotlin rule inventory (Pro, 1 free try)",
+        "category": "Kotlin Detekt & ProGuard"
+      },
+      {
+        "command": "zovoKtdetekt.zovoPro.auditKotlinConfig",
+        "title": "Zovo Pro: Audit Kotlin Detekt and ProGuard"
+      },
+      {
+        "command": "zovoKtdetekt.zovoPro.diffKotlinConfig",
+        "title": "Zovo Pro: Compare two Kotlin config files"
+      },
+      {
+        "command": "zovoKtdetekt.zovoPro.exportKotlinInventory",
+        "title": "Zovo Pro: Export Kotlin rule inventory"
+      },
+      {
+        "command": "zovoKtdetekt.zovoTitle.auditKotlinConfig",
+        "title": "Zovo Pro: Audit Kotlin Detekt and ProGuard"
+      },
+      {
+        "command": "zovoKtdetekt.zovoTitle.diffKotlinConfig",
+        "title": "Zovo Pro: Compare two Kotlin config files"
+      },
+      {
+        "command": "zovoKtdetekt.zovoTitle.exportKotlinInventory",
+        "title": "Zovo Pro: Export Kotlin rule inventory"
+      },
+      {
+        "command": "zovoKtdetekt.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoKtdetekt.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoKtdetekt.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoKtdetekt.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoKtdetekt.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoKtdetekt.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoKtdetekt.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoKtdetekt.zovoTitle.auditKotlinConfig",
+          "when": "activeCustomEditorId == 'zovo-ktdetekt.viewer' && config.zovoKtdetekt.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoKtdetekt.zovoTitle.diffKotlinConfig",
+          "when": "activeCustomEditorId == 'zovo-ktdetekt.viewer' && config.zovoKtdetekt.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoKtdetekt.zovoTitle.exportKotlinInventory",
+          "when": "activeCustomEditorId == 'zovo-ktdetekt.viewer' && config.zovoKtdetekt.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoKtdetekt.openWith",
+          "when": "resourceFilename =~ /(detekt.*\\.ya?ml$|\\.pro$|^\\.editorconfig$)/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoKtdetekt.zovoPro.auditKotlinConfig",
+          "when": "resourceFilename =~ /(detekt.*\\.ya?ml$|\\.pro$|^\\.editorconfig$)/i && !explorerResourceIsFolder && config.zovoKtdetekt.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoKtdetekt.zovoPro.diffKotlinConfig",
+          "when": "resourceFilename =~ /(detekt.*\\.ya?ml$|\\.pro$|^\\.editorconfig$)/i && !explorerResourceIsFolder && config.zovoKtdetekt.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoKtdetekt.zovoPro.exportKotlinInventory",
+          "when": "resourceFilename =~ /(detekt.*\\.ya?ml$|\\.pro$|^\\.editorconfig$)/i && !explorerResourceIsFolder && config.zovoKtdetekt.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoKtdetekt.auditKotlinConfig", "when": "config.zovoKtdetekt.showProTools" },
+        { "command": "zovoKtdetekt.diffKotlinConfig", "when": "config.zovoKtdetekt.showProTools" },
+        { "command": "zovoKtdetekt.exportKotlinInventory", "when": "config.zovoKtdetekt.showProTools" },
+        { "command": "zovoKtdetekt.zovoPro.auditKotlinConfig", "when": "false" },
+        { "command": "zovoKtdetekt.zovoPro.diffKotlinConfig", "when": "false" },
+        { "command": "zovoKtdetekt.zovoPro.exportKotlinInventory", "when": "false" },
+        { "command": "zovoKtdetekt.zovoTitle.auditKotlinConfig", "when": "false" },
+        { "command": "zovoKtdetekt.zovoTitle.diffKotlinConfig", "when": "false" },
+        { "command": "zovoKtdetekt.zovoTitle.exportKotlinInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Kotlin Detekt & ProGuard",
+      "properties": {
+        "zovoKtdetekt.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Detekt YAML, ProGuard or R8 rules and ktlint files up to this size open in Kotlin Detekt & ProGuard."
+        },
+        "zovoKtdetekt.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed Detekt rules, ProGuard directives and findings shown on one page."
+        },
+        "zovoKtdetekt.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (Kotlin config audit, rule diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoKtdetekt.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Kotlin config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoKtdetekt.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.ktdetekt.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoKtdetekt.start",
+        "title": "Get started with Kotlin Detekt & ProGuard",
+        "description": "Inspect detekt.yml, proguard-rules.pro, consumer-rules.pro and ktlint .editorconfig files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Detekt or ProGuard config",
+            "description": "Click any detekt.yml or proguard-rules.pro file in the Explorer, or run Open in Kotlin Detekt & ProGuard.\n[Open the sample Detekt config](command:zovoKtdetekt.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Kotlin Detekt configuration open in the viewer showing parsed rule sets, active status and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoKtdetekt.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
